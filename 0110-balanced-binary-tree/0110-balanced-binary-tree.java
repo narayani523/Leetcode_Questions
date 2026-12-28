@@ -18,23 +18,18 @@ class Solution {
         if(root==null){
             return true;
         }
-        
         int l=height(root.left);
         int r=height(root.right);
-        if(((Math.abs(r-l))<=1) != true){
-            return false;
-        }
-        boolean r1=isBalanced(root.right);
-        boolean r2=isBalanced(root.left);
-        if(r1 && r2) return true;
+        if(!(Math.abs(r-l)<=1)) return false;
+        boolean rh=isBalanced(root.right);
+        boolean lh=isBalanced(root.left);
+        if(rh && lh ) return true;
         return false;
     }
-    public int height(TreeNode root){
-        if(root==null){
-            return 0;
-        }
+    private int height(TreeNode root){
+        if(root==null) return 0;
         int l=height(root.left);
         int r=height(root.right);
-        return((int)Math.max(l,r)+1);
+        return (int) Math.max(l,r)+1;
     }
 }
