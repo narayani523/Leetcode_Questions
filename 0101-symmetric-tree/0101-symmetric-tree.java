@@ -23,7 +23,7 @@ class Solution {
         if(r1.val!=r2.val) return false;
         boolean l=fun(r1.left,r2.right);
         boolean r=fun(r1.right,r2.left);
-        if(l==true && r==true)  return true;
+        if(l && r)  return true;
         return false;
     }
 }
